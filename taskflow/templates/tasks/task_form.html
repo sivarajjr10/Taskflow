@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TaskFlow - Create Task</title>
+</head>
+<body>
+    <h1>{{ title }}</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Save Task</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TaskFlow Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial;
+            background: #f1f5f9;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #2563eb;
+        }
+
+        .task {
+            border: 3px solid #222;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .add-btn {
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Welcome to TaskFlow!</h1>
+
+    <h2>My Dashboard</h2>
+
+    <a class="add-btn" href="/admin/">Admin Dashboard</a>
+
+    <h2>My Tasks</h2>
+<a href="{% url 'create_task' %}">
+    <button type="button"
+        style="background: blue; color: white; padding: 12px 25px; border: none; border-radius: 8px; cursor: pointer;">
+        + CREATE NEW TASK
+    </button>
+</a>
+
+<a href="{% url 'subscription' %}"
+   style="display:inline-block; background:green; color:white;
+   padding:12px 25px; margin:10px; border-radius:8px;
+   text-decoration:none;">
+    SUBSCRIPTION PLANS
+</a>
+
+
+
+
+
+    {% for task in tasks %}
+
+        <div class="task">
+            <h3>{{ task.title }}</h3>
+            <p>{{ task.description }}</p>
+            <p>Status: {{ task.status }}</p>
+        </div>
+
+    {% empty %}
+
+        <div class="task">
+            <h3>No Tasks Found</h3>
+            <p>Start creating your tasks!</p>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

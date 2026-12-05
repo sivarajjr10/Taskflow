@@ -1,0 +1,25 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TaskFlow Login</title>
+</head>
+<body>
+
+    <h1>TaskFlow</h1>
+    <h2>Login to Your Account</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p>Don't have an account?</p>
+
+    <a href="{% url 'register' %}">Register Here</a>
+
+</body>
+</html>
