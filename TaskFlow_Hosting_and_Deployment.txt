@@ -1,0 +1,9 @@
+TaskFlow – Hosting and Deployment
+
+TaskFlow is hosted on Render, a cloud platform that supports Django applications. The project code is stored in GitHub and connected to Render for deployment. Gunicorn is used as the production web server, and PostgreSQL is used to store application data.
+
+Security measures include HTTPS, secure password hashing, CSRF protection, DEBUG=False, and storing secret keys and database credentials in environment variables. Access to tasks and subscription information is restricted to authenticated users.
+
+Database backups are created regularly using PostgreSQL tools such as pg_dump. Backups are stored securely outside the public source-code repository. Backup files are checked regularly, and restore tests are performed to ensure that data can be recovered if needed.
+
+Note: Free hosting and database plans may have usage limits, sleep periods, or backup restrictions. Check the provider's current terms before deploying a production application.
